@@ -1,0 +1,25 @@
+name: Cek Komik Update
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4
+      - run: python check.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - name: Simpan chapter terakhir
+        run: |
+          git config user.name "bot-komik"
+          git config user.email "bot@ochi.com"
+          git add last_chapter.txt || true
+          git commit -m "update last chapter" || true
+          git push || true
