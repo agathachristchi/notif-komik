@@ -74,7 +74,7 @@ if latest_num > last_sent:
     payload = {
         "embeds": [{
             "title": f"🔔 Update Baru! {TITLE}",
-            "description": f"**Chapter {int(latest_num) if latest_num==int(latest_num) else latest_num}** udah rilis, Chi!\n\nBaca di sini 👇",
+            "description": f"**Chapter {int(latest_num) if latest_num==int(latest_num) else latest_num}** udah rilis, Chi!\n\nBaca di sini 👇\nhttps://comix.li/series/the-genius-wants-an-ordinary-life",
             "url": latest_url,
             "color": 5814783,
             "footer": {"text": "Bot Komik Ochi - comix.li"}
